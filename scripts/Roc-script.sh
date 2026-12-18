@@ -280,6 +280,18 @@ fi
 if package_enabled luci-app-aurora-config; then
   rm -rf feeds/luci/applications/luci-app-aurora-config
   clone_repository https://github.com/eamonxg/luci-app-aurora-config master feeds/luci/applications/luci-app-aurora-config
+
+# Vantage theme (stable release v1.3.9) - added for AX5JDC slim build
+if package_enabled luci-theme-vantage luci-app-vantage luci-app-vantage-config; then
+	rm -rf feeds/luci/themes/luci-theme-vantage
+	rm -rf feeds/luci/applications/luci-app-vantage
+	clone_repository https://github.com/anothaDev/luci-theme-vantage v1.3.9 vantage-src
+	mv vantage-src/luci-theme-vantage feeds/luci/themes/luci-theme-vantage
+	if [ -d vantage-src/luci-app-vantage ]; then
+		mv vantage-src/luci-app-vantage feeds/luci/applications/luci-app-vantage
+	fi
+	rm -rf vantage-src
+fi
 fi
 
 if package_enabled luci-app-openlist2 openlist2; then
