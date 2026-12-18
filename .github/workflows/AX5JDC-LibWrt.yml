@@ -1,0 +1,28 @@
+name: AX5JDC-LibWrt
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  Build:
+    uses: ./.github/workflows/Build-OpenWrt.yml
+    permissions:
+      contents: write
+      actions: write
+    with:
+      # 用 LiBwrt 的 25.12-nss 分支——唯一带 AX5-JDC 补丁 + 内核 6.12 的源
+      repo_url: https://github.com/laipeng668/openwrt-6.x.git
+      repo_branch: 25.12-nss
+      config_file: configs/AX5JDC.config
+      firmware_tag: AX5JDC
+      kernel_file: kernel-6.12
+      artifact_prefix: AX5JDC
+      manifest_file: libwrt-qualcommax-ipq60xx.manifest
+      release_summary: >-
+        红米 AX5-JDC（京东云 RA50）精简版固件。基于 LiBwrt 25.12-nss 分支（内核 6.12），
+        保留 Vantage 主题、HomeProxy 科学上网、Samba 网络共享，砍掉全部冗余插件。
+        软件包来自 openwrt-25.12 正式稳定分支，更新源为 releases/25.12-SNAPSHOT 稳定分支源，不跟测试版。
